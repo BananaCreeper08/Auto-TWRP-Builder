@@ -111,11 +111,12 @@ jobs:
         uses: pierotofy/set-swap-space@master
         with:
           swap-size-gb: 12
-
+          
       - name: Fix Device Tree for TWRP 12.1
         working-directory: ${{ steps.pwd.outputs.workspace-folder }}
         run: |
-          sed -i '/PRODUCT_STATIC_BOOT_CONTROL_HAL/d' ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
+          sed -i '/PRODUCT_STATIC_BOOT_CONTROL_HAL/{N;d;}' ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
+          cat ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
 
 
       - name: Building recovery
