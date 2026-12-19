@@ -116,7 +116,8 @@ jobs:
         working-directory: ${{ steps.pwd.outputs.workspace-folder }}
         run: |
           sed -i 's/PRODUCT_STATIC_BOOT_CONTROL_HAL :=/PRODUCT_PACKAGES +=/' ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
-          cat -n ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
+          sed -i 's|vendor/omni/|vendor/twrp/|g' ${{ steps.gdt.outputs.DEVICE_PATH }}/omni_*.mk
+          cat -n ${{ steps.gdt.outputs.DEVICE_PATH }}/omni_*.mk
 
       - name: Building recovery
         working-directory: ${{ steps.pwd.outputs.workspace-folder }}
