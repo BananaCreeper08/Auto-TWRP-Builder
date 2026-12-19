@@ -115,9 +115,13 @@ jobs:
       - name: Fix Device Tree for TWRP 12.1
         working-directory: ${{ steps.pwd.outputs.workspace-folder }}
         run: |
-          sed -i '/PRODUCT_STATIC_BOOT_CONTROL_HAL/{N;d;}' ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
-          cat ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
-
+          python3 -c '
+          p = "${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk"
+          lines = [l for l in open(p) if "PRODUCT_STATIC_BOOT_CONTROL_HAL" not in l]
+          open(p, "w").writelines(lines)
+          '
+          sed -i 's/^[[:space:]]\+\(android\.hardware\.boot\)/\1/' ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
+          cat -n ${{ steps.gdt.outputs.DEVICE_PATH }}/device.mk
 
       - name: Building recovery
         working-directory: ${{ steps.pwd.outputs.workspace-folder }}
